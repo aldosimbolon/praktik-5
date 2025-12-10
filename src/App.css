@@ -5,6 +5,8 @@
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
+/* --- Styles Dasar (Default Light Mode) --- */
+
 /* Event Demo Styles */
 .event-demo {
   background: #f8f9fa;
@@ -12,6 +14,8 @@
   border-radius: 10px;
   margin-bottom: 30px;
   border-left: 4px solid #007bff;
+  /* Pastikan text default gelap di background terang */
+  color: #213547;
 }
 
 .button-group {
@@ -30,25 +34,10 @@
   transition: all 0.3s ease;
 }
 
-.btn-primary {
-  background: #007bff;
-  color: white;
-}
-
-.btn-secondary {
-  background: #6c757d;
-  color: white;
-}
-
-.btn-warning {
-  background: #ffc107;
-  color: black;
-}
-
-.btn-success {
-  background: #28a745;
-  color: white;
-}
+.btn-primary { background: #007bff; color: white; }
+.btn-secondary { background: #6c757d; color: white; }
+.btn-warning { background: #ffc107; color: black; }
+.btn-success { background: #28a745; color: white; }
 
 .btn:hover {
   opacity: 0.9;
@@ -62,14 +51,14 @@
   margin: 20px 0;
   border: 2px dashed #dee2e6;
   text-align: center;
+  color: #213547;
 }
 
-.keyboard-demo {
-  margin: 20px 0;
-}
+.keyboard-demo { margin: 20px 0; }
 
 .keyboard-input {
   width: 100%;
+  box-sizing: border-box; /* Mencegah input melebar keluar container */
   max-width: 400px;
   padding: 10px;
   border: 2px solid #dee2e6;
@@ -79,6 +68,7 @@
 
 .key-info {
   background: #d1ecf1;
+  color: #0c5460;
   padding: 10px;
   border-radius: 5px;
   margin-top: 10px;
@@ -100,6 +90,7 @@
   border-radius: 10px;
   border: 1px solid #dee2e6;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  color: #213547;
 }
 
 .form-container {
@@ -126,6 +117,8 @@
   border-radius: 5px;
   font-size: 16px;
   transition: border-color 0.3s ease;
+  background-color: #fff;
+  color: #213547;
 }
 
 .form-input:focus,
@@ -135,9 +128,7 @@
 }
 
 .form-input.error,
-.form-select.error {
-  border-color: #dc3545;
-}
+.form-select.error { border-color: #dc3545; }
 
 .error-text {
   color: #dc3545;
@@ -159,9 +150,7 @@
   cursor: pointer;
 }
 
-.checkbox-group {
-  margin-top: 10px;
-}
+.checkbox-group { margin-top: 10px; }
 
 .form-buttons {
   display: flex;
@@ -180,31 +169,74 @@
   font-weight: bold;
 }
 
-.data-preview {
-  background: #f8f9fa;
-  padding: 15px;
-  border-radius: 5px;
-  margin-top: 20px;
-}
-
-.data-preview pre {
-  background: #e9ecef;
-  padding: 15px;
-  border-radius: 5px;
-  overflow-x: auto;
-  font-size: 14px;
-}
-
-/* Responsive Design */
+/* --- PERBAIKAN 1: Responsive Mobile --- */
 @media (max-width: 768px) {
+  .App {
+    padding: 10px; /* Kurangi padding layar kecil */
+  }
+
+  h1 {
+    font-size: 1.8em; /* Perkecil font judul */
+    text-align: center;
+  }
+
   .button-group {
-    flex-direction: column;
+    flex-direction: column; /* Tombol susun ke bawah */
+    width: 100%;
   }
-  .form-buttons {
-    flex-direction: column;
+
+  .btn {
+    width: 100%; /* Tombol lebar penuh */
+    text-align: center;
   }
+
   .radio-group {
-    flex-direction: column;
+    flex-direction: column; /* Radio button susun ke bawah */
     gap: 10px;
+  }
+
+  .form-buttons {
+    flex-direction: column; /* Tombol form susun ke bawah */
+  }
+  
+  .keyboard-input {
+    max-width: 100%; /* Input full width di HP */
+  }
+}
+
+/* --- PERBAIKAN 2: Dark Mode Support --- */
+@media (prefers-color-scheme: dark) {
+  /* Ubah warna container utama */
+  .event-demo, .form-demo {
+    background: #2d2d2d;
+    border-color: #404040;
+    color: #e1e1e1;
+  }
+
+  /* Ubah warna input form */
+  .form-input, .form-select, .keyboard-input {
+    background-color: #1a1a1a;
+    border-color: #404040;
+    color: #ffffff;
+  }
+
+  .form-label { color: #cccccc; }
+  
+  .mouse-area {
+    background: #1a1a1a;
+    border-color: #404040;
+    color: #e1e1e1;
+  }
+  
+  /* Pesan sukses/info tetap terbaca tapi agak gelap */
+  .key-info {
+    background: #1e3a40;
+    color: #b8f2ff;
+  }
+  
+  .message-box, .success-message {
+    background: #1e4620;
+    color: #d4edda;
+    border-color: #2b5c2e;
   }
 }
